@@ -1,4 +1,4 @@
-﻿# Operating-system checklist
+# Operating-system checklist
 
 Single source of truth shared by `project-init` (walk it forward) and `project-adopt` (score a repo against it). One row per system. "Owner-action" marks steps only the repository owner can perform.
 
@@ -52,7 +52,7 @@ Tier is a property of the project's context, chosen by the owner — never infer
 |---|---|---|---|
 | Domain docs | glossary file with exact vocabulary | glossary + ADR index with a stated bar for when an ADR is required; contradictions surfaced, never silently resolved | docs exist and are referenced by AGENTS.md |
 | Planning flow & coarse slicing | gate + review only | `/sharpen` (when broad) → `/grill-with-docs` → `/to-spec` (with Spec Goldfish check) → `/to-tickets` sliced into **1–3 coarse vertical feature PRs** (never 6–10 micro-tickets) → hand back to user | tracker shows specs sliced into 1–3 vertical tickets |
-| 3-Tier UX Surface Gate & Lean `/styleguide` | direct production edits | (1) prototype new screens/primitives in dev-only `/canvas` (`390px` + `1280px` + `modern-web-guidance` check, `npm run check` fast loop) → owner sign-off; (2) build production feature and **delete graduated `/canvas` mock**; (3) `/styleguide` holds **ONLY Foundations + Reusable UI Primitives (2+ screens) + Shared Cards** via 100% real `src/components/` imports (zero fake replicas, zero full-page feature screens); full feature screens use their real production routes as Model Screens (`test:visual` + `verify`); both `/canvas` and `/styleguide` return `404` in production (`VERCEL_ENV === "production"`) | `check:design` bans mock components in `/styleguide`; `/canvas` & `/styleguide` gated off public production |
+| 3-Tier UX Surface Gate & Lean `/styleguide` | direct production edits | (1) run the two-phase `/canvas` workflow (Phase 1: clone live route code/CSS or compose `/styleguide` primitives inside real chrome at `390px` + `1280px` with `npm run check` only until owner visual confirmation → Phase 2: harden with `check:design` + `modern-web-guidance`, craft polish, cross-app standardization sweep, and brief lock) → final sign-off; (2) build production feature, **delete graduated `/canvas` files**, and archive brief in `docs/archive/briefs/`; (3) `/styleguide` holds **ONLY Foundations + Reusable UI Primitives (2+ screens) + Shared Cards** via 100% real `src/components/` imports (zero fake replicas, zero full-page feature screens); full feature screens use their real production routes as Model Screens (`test:visual` + `verify`); both `/canvas` and `/styleguide` return `404` in production (`VERCEL_ENV === "production"`) | `check:design` bans mock components in `/styleguide`; `/canvas` & `/styleguide` gated off public production |
 | Tier 1 visual batching | one PR per tweak | preview and batch cosmetic/copy tweaks in live browser (`390px` + `1280px`) with owner before opening a single PR | no multi-PR churn on the same UI element |
 
 ## 6. Tracker

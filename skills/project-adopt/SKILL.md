@@ -1,4 +1,4 @@
-﻿---
+---
 name: project-adopt
 description: Audit an existing project against your operating-system checklist, merge workflow guardrails without losing project-specific rules, and turn remaining gaps into scored, ready-to-run tickets. Use when adopting an existing repo (even a freshly scaffolded one), porting workflow learnings to another project, retrofitting guardrails mid-flight, or running a project health check. For brand-new empty repos, use project-init instead.
 license: MIT
@@ -18,7 +18,7 @@ When adopting an existing project (or merging [`../project-init/AGENTS-TEMPLATE.
 ### 1. What This Operating System OVERRIDES (Workflow, Verification & Quality Mechanics)
 Where the existing project's instructions, habits, or CI setup conflict with this operating system's execution mechanics, **this operating system wins and replaces them**:
 - **Planning & Slicing:** Replaces ad-hoc prompting or 8–10 micro-ticket breakdowns with proportional tiers (Tier 1 / Tier 1.5 / Tier 2) and **1–3 coarse vertical feature slices** (`/sharpen` → `/grill-with-docs` → `/to-spec` [with Spec Goldfish] → `/to-tickets`).
-- **UI Prototyping Gate:** Replaces unratified in-place UI edits or duplicate styleguide markup with the **3-Tier Surface Gate** (`/canvas` fast loop + `modern-web-guidance` → Production → co-imported `/styleguide`).
+- **UI Staging & `/styleguide` Gate:** Replaces unratified in-place UI edits or duplicate styleguide markup with the **3-Tier Surface Gate** (two-phase `/canvas` full-fidelity staging + `modern-web-guidance` → Production → co-imported `/styleguide`).
 - **Build & Review Discipline:** Replaces post-hoc testing, post-PR code review, or self-validating reviews with **TDD (`red → green → refactor`)**, **Anti-Cheating Floor Guards** (blocking `@ts-ignore`, `biome-ignore`, `.skip`, or deleted assertions), and **Pre-PR Blind Adversarial `/code-review`** (`ARTIFACT + CONTRACT` only, run against `origin/main` *before* opening a PR).
 - **CI & Quota Architecture:** Replaces multi-job 1-minute-rounding traps, duplicate pre/post-merge E2E runs, and file-writing CI steps with read-only `check:ci` and single-VM job consolidation.
 - **Debugging & Performance:** Enforces *Attack the Premise* (2-strike rule), *Explain the Number*, and dual-baseline hillclimbing.

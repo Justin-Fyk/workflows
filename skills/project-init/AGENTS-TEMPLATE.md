@@ -10,11 +10,11 @@
 6. **Visual source of truth, Lean `/styleguide` & 3-Tier Surface Gate (`/canvas` → Production → `/styleguide` / Model Screens)**:
    - Precedence: Ratified ADR/issue → `DESIGN.md` & `docs/design/` + `tokens.css` → `/styleguide` primitive catalog & approved Model Screens (real production routes) → all other references.
    - **Dev-Only Gate:** Both `/canvas` and `/styleguide` must return `notFound()` in public production deployments (`VERCEL_ENV === "production"`).
-   - **Lean Atomic `/styleguide` (Zero Fake Replicas, Zero Full-Page Screens):** `/styleguide` catalogs **only** Foundations (tokens/type/color/spacing) + Reusable UI Primitives (`src/components/ui/*`, `controls.css`, `SaveBand`) + Shared Domain Cards reused across **2+ screens**. Every specimen must import the real component from `src/components/` (zero local mock replicas, zero layout-distorting CSS overrides). Full-page feature screens never enter `/styleguide`; their shipped production routes (locked by seeded fixtures + `test:visual` + `verify` journeys) are the Model Screens.
-   - **3-Tier Surface Gate:** New screen concepts, shell changes, or compositions with no `/styleguide` precedent must:
-     1. Invoke the `canvas` skill (and `modern-web-guidance` for new interactive primitives), write `docs/design/briefs/<slug>.md` (classifying each element as `Promote Primitive to /styleguide` vs. `Production Route Only`), build in `/canvas` inside real site chrome, run `npm run check` only, and self-critique live `390px` + `1280px` screenshots.
-     2. Obtain owner live sign-off on `/canvas` before running `to-spec` / `to-tickets`.
-     3. Build the production feature, **delete the graduated `/canvas` prototype**, and promote **only new reusable primitives (2+ screens)** to `/styleguide` via direct `src/components/ui/` co-import.
+   - **Lean Atomic `/styleguide` (Zero Fake Replicas, Zero Full-Page Screens):** `/styleguide` catalogs **only** Foundations (tokens/type/color/spacing) + Reusable UI Primitives (`src/components/ui/*`, `controls.css`, `FloatingSaveBar`) + Shared Domain Cards reused across **2+ screens**. Every specimen must import the real component from `src/components/` (zero local mock replicas, zero layout-distorting CSS overrides). Full-page feature screens never enter `/styleguide`; their shipped production routes (locked by seeded fixtures + `test:visual` + `verify` journeys) are the Model Screens.
+   - **3-Tier Surface Gate:** New screen concepts, shell changes, or compositions with no `/styleguide` precedent follow the two-phase `canvas` skill:
+     1. **Phase 1 (fast full-fidelity visual loop):** Clone existing route components/stylesheets or compose `/styleguide` primitives inside real site chrome at `390px` and `1280px` (`npm run check` only) until owner visual confirmation.
+     2. **Phase 2 (post-confirmation hardening):** Run `npm run check && npm run check:design` (when present) + `modern-web-guidance`, harden into modular production-grade components & all 5 states, run a craft polish pass + cross-app standardization sweep (proposing follow-up tickets when other pages use older variants), lock `docs/design/briefs/<slug>.md`, and obtain final sign-off before running `to-spec` / `to-tickets`.
+     3. Build the production feature, **delete the graduated `/canvas` files**, archive the brief into `docs/archive/briefs/`, and promote **only new reusable primitives (2+ screens)** to `/styleguide` via direct `src/components/ui/` co-import.
 7. **Secrets & environment**: `.env*` files are never committed. Privileged/service-role keys are server-only — never imported into client components, never logged, never behind public client env prefixes.
 8. **Implementation entry point**: `implement` and `implement-spec` are user-invoked skills. After `to-tickets` publishes tickets, **stop and hand back**: report the ticket list and tell the user to run `/implement` or `/implement-spec`. When authorized to build, invoke `tdd` (`red → green → refactor`) at the highest behavioral seam and pass the Verification Gate.
 
@@ -37,7 +37,7 @@
    - Verify clean tree (`git status`); stop immediately on foreign dirt from another session.
    - Sync `main` (`git checkout main && git pull origin main`) and branch (`fix/*`, `style/*`, `content/*`, `feat/*`).
 2. **Verification Gate (Mandatory before PR)**:
-   - **`/canvas`-only diffs**: Run `npm run check` + live `390px`/`1280px` screenshot self-critique via `canvas` skill only.
+   - **`/canvas`-only diffs**: Phase 1 runs `npm run check` + quick `390px`/`1280px` visual verification; Phase 2 (after visual confirmation) runs `npm run check && npm run check:design` (when present) and locks the brief per the `canvas` skill.
    - **All production & `/styleguide` diffs**: Must pass `npm run check && npm test && npm run build` (plus SQL/E2E/visual suites when touching schema, end-to-end flows, or rendered UI).
    - **Feature-Map Law**: Every user-facing capability owns a row in `docs/verification/features.md` and a runnable journey in `npm run verify`.
    - **Premise & Measurement Discipline**:
@@ -50,4 +50,4 @@
 4. **Proportional Workflow Tiers**:
    - **Tier 1 — Fast-Track (Docs, Copy, Tokens, Localized CSS)**: Preview and batch cosmetic tweaks in live browser (`390px` + `1280px`) first → `npm run check` → self-review diff → single PR → squash merge.
    - **Tier 1.5 — Express Feature & Bug Fix (Clear Scope, 1–4 Files, No New Tables/Auth Models)**: Branch → `tdd` → Verification Gate → Pre-PR `code-review` → PR → squash merge (skips `grill → spec → tickets`).
-   - **Tier 2 — Standard Architecture & Multi-Surface Features**: `/canvas` fast loop (when UI composition changes) → `grill-with-docs → to-spec → to-tickets` sliced into **1–3 coarse vertical feature PRs** → hand back to user for `/implement` or `/implement-spec`.
+   - **Tier 2 — Standard Architecture & Multi-Surface Features**: two-phase `/canvas` staging (when UI composition changes) → `grill-with-docs → to-spec → to-tickets` sliced into **1–3 coarse vertical feature PRs** → hand back to user for `/implement` or `/implement-spec`.

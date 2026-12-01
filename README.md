@@ -15,7 +15,7 @@ When the project owner is a **Product & Strategy Director**—or a fast-moving t
 1. **Matt Pocock (`skills`) — Human-in-the-Loop Grilling & Coarse Vertical Slicing:** Interrogating the design tree upfront (`/grill-with-docs`), locking domain vocabulary (`GLOSSARY.md` + ADRs), and slicing specs into **1–3 coarse vertical feature PRs** (`/to-spec` → `/to-tickets`).
 2. **Lauren Tan / `@poteto` (`pstack`) — Scientific Execution & Runtime Proof:** Turning rough ideas into Staff-level briefs (`/sharpen`), enforcing *Attack the Premise* and *Explain the Number*, verifying every user-facing capability against a live Feature Map (`npm run verify`), and systematically converting repeated prose corrections into mechanical code checks (`/correct`).
 3. **Addy Osmani (`agent-skills` & `web-quality-skills`) — Anti-Cheating Guardrails & Blind Adversarial Review:** Blocking agents from silently lowering the quality bar (`floor-guard` against `@ts-ignore`, `biome-ignore`, `.skip`, or deleted assertions), stripping author excuses from code review (**Blind Contract Review**), and running live Lighthouse/DevTools/OWASP audits (`web-quality-audit`, `security-and-hardening`).
-4. **Google Chrome (`modern-web-guidance`) — Baseline Web Platform Standards:** Injecting current cross-browser HTML, CSS, and DOM standards into `/canvas` prototyping so agents build with modern native APIs instead of legacy 2021 JavaScript workarounds.
+4. **Google Chrome (`modern-web-guidance`) — Baseline Web Platform Standards:** Injecting current cross-browser HTML, CSS, and DOM standards into `/canvas` staging so agents build with modern native APIs instead of legacy 2021 JavaScript workarounds.
 
 ---
 
@@ -54,8 +54,8 @@ flowchart TD
 
     %% Tier 2
     TierCheck -->|"Tier 2: Multi-Surface Feature,\nNew Screen, or Schema Change"| SurfaceGate{"Hits 3-Tier\nSurface Gate?"}
-    SurfaceGate -->|"Yes: New screen, shell change,\nor unratified UI"| Canvas["/canvas + modern-web-guidance\nBuild in real chrome, check 390px & 1280px,\npass 6-Point Ergonomics Rubric"]
-    Canvas --> OwnerCanvas["Owner Live Browser Sign-Off"]
+    SurfaceGate -->|"Yes: New screen, shell change,\nor unratified UI"| Canvas["/canvas (2-Phase Full-Fidelity)\nPhase 1: Clone route or /styleguide (390px & 1280px)\nPhase 2: Harden, 7-Point Rubric & Standardization Sweep"]
+    Canvas --> OwnerCanvas["Owner Visual Confirmation & Final Sign-Off"]
     SurfaceGate -->|"No: Uses existing\n/styleguide primitives"| Grill
     OwnerCanvas --> Grill["/grill-with-docs\nWalk decision frontier; update GLOSSARY & ADRs"]
 
@@ -68,7 +68,7 @@ flowchart TD
     VerifyGate --> BlindReview["Pre-PR Blind /code-review\nParallel Standards + Spec subagents\n(ARTIFACT + CONTRACT only; zero author rationale)"]
     BlindReview -->|"Findings"| TddLoop
     BlindReview -->|"Clean"| PR
-    PR --> GoLive["Merge -> Migrate -> Deploy -> Smoke Probe\n(Delete /canvas mock; promote ONLY 2+ screen primitives\nto dev-only /styleguide; full screens stay on production routes)"]
+    PR --> GoLive["Merge -> Migrate -> Deploy -> Smoke Probe\n(Delete /canvas files & archive brief; promote ONLY 2+ screen\nprimitives to dev-only /styleguide; full screens stay on production routes)"]
 ```
 
 ---
@@ -113,7 +113,7 @@ workflows/
 | [`grill-me`](skills/grill-me/SKILL.md) | `mattpocock` | Stress-test an idea or plan one decision frontier at a time with recommended answers. |
 | [`grill-with-docs`](skills/grill-with-docs/SKILL.md) | `mattpocock` | Grill a feature while reading and updating `GLOSSARY.md` and ADRs inline. |
 | [`grilling`](skills/grilling/SKILL.md) | `mattpocock` | Core interrogation engine used by `grill-me`, `grill-with-docs`, and `triage`. |
-| [`canvas`](skills/canvas/SKILL.md) | Custom OS | Prototype new screens or shell changes inside real site chrome at `390px` & `1280px`. |
+| [`canvas`](skills/canvas/SKILL.md) | Custom OS | Two-phase full-fidelity UI staging in real site chrome at `390px` & `1280px` (fast code-cloned visuals first, then post-confirmation hardening and standardization). |
 | [`modern-web-guidance`](skills/modern-web-guidance/SKILL.md) | Google Chrome | Retrieve modern Baseline HTML/CSS/DOM patterns before building new UI primitives. |
 | [`prototype`](skills/prototype/SKILL.md) | `mattpocock` | Build a fast throwaway logic or UI prototype to settle an empirical design fork. |
 | [`design-system`](skills/design-system/SKILL.md) | Custom OS | Define, document, or audit semantic design tokens, typography, and component states. |
